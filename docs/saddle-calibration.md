@@ -59,3 +59,36 @@ disturbance, noisy pilot readings, and a physical mapping from drift to
 differential height. A multi-location layout could test whether one
 surface predicts responses across placements with fewer calibration
 measurements than competing models given the same physical constraints.
+
+## Transfer to new logical locations
+
+Run `python3 -B -m quantum.saddle_transfer` from the Stack root.
+
+This benchmark evaluates 64 cases from four new location pairs and 16
+lateral shifts per pair. The saddle decoder fits its gain from a unit
+horizontal shift applied to one horizontal pair. The unconstrained
+bilinear decoder can learn four independent coefficients from two shift
+directions on two calibration pairs. Its one-shot control sets unmeasured
+coefficients to zero. Every decoder receives the same noiseless lateral
+shift reading at evaluation time. Fidelity is computed from the Gaussian
+overlap after the predicted differential correction, with width 0.5.
+
+For separation $(s_x,s_y)$ and lateral shift $(d_x,d_y)$, the saddle
+predicts a differential height change of $2(s_xd_x-s_yd_y)$ before scaling.
+The matched conventional model is given this same relationship. The two
+synthetic drift fields are $x^2-y^2$ and $x^2-y^2+xy$. The extra cross
+term makes no contribution on the one calibration shot, so the two fields
+give the same first reading.
+
+| Decoder | Calibration shots | Saddle-shaped drift | Cross-coupled drift |
+|---|---:|---:|---:|
+| Saddle | 1 | 1.0000 | 0.7652 |
+| Conventional, same shape assumption | 1 | 1.0000 | 0.7652 |
+| Conventional, unconstrained with one measured coefficient | 1 | 0.6476 | 0.6650 |
+| Conventional, all four coefficients measured | 4 | 1.0000 | 1.0000 |
+
+One measurement transferred to all four new pairs in the aligned synthetic
+channel. The matched conventional decoder tied, and both lost fidelity
+under the cross-coupled drift. The comparison measures how much an accurate
+prior can save on calibration. It leaves open whether the saddle predicts
+an independently specified physical disturbance with comparable accuracy.
