@@ -12,6 +12,7 @@ From the repository root:
 python3 -m quantum.saddle_displacement
 python3 -m quantum.saddle_displacement --differential --bin-gap 1 --gaussian-gap 0.2
 python3 -m quantum.saddle_qec
+python3 -m quantum.saddle_calibration
 python3 -m unittest discover -s tests -p 'test_saddle*.py' -v
 ```
 
@@ -21,6 +22,8 @@ python3 -m unittest discover -s tests -p 'test_saddle*.py' -v
   shift at one location and measures the loss of coherence.
 - [Saddle repetition code](docs/saddle-qec.md) implements exact three-qubit
   bit-flip recovery with geometrically labelled syndrome sectors.
+- [Calibration benchmark](docs/saddle-calibration.md) compares the saddle
+  correction against conventional fits under aligned and off-model drift.
 
 Run the full repository suite with `python3 -m pytest` in an environment
 with pytest installed.

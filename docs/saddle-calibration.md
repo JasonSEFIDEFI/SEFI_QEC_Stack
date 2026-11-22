@@ -1,0 +1,61 @@
+# Calibration budget under lateral drift
+
+Run from the Stack root with Python 3.10 or later.
+
+```sh
+python3 -m quantum.saddle_calibration
+python3 -m unittest discover -s tests -p test_saddle_calibration.py -v
+```
+
+## Protocol
+
+The saddle is $h(x,y)=x^2-y^2$. The two logical locations are (0,1)
+and (1,0). If a common lateral displacement $(d_x,d_y)$ moves both locations,
+the difference between their two surface-height changes is exactly
+$2(d_x+d_y)$. The quadratic terms in the two changes cancel.
+
+The synthetic differential vertical shift is
+$d_x+d_y+k(d_x-d_y)$. The aligned channel has $k=0$ and the off-model
+control has $k=3/4$. Both decoders receive the same lateral displacement
+vector at evaluation time. Treat it as a noiseless pilot reading. The
+actual differential height shift is available only during calibration and
+to the evaluator. No observation of the unknown logical state is used.
+
+The first calibration shot applies (1,0). A second shot, when counted,
+applies (0,1). Both report exact differential height shifts. The saddle
+fits one gain multiplying the surface-height feature. A conventional
+shared-slope model uses one gain multiplying $d_x+d_y$. The conventional
+independent-slope model learns the measured axis coefficient and uses zero
+for an unmeasured coefficient. With two shots it learns both coefficients.
+
+After calibration, every decoder is evaluated on the same 36 equally
+weighted lateral displacements, the Cartesian product of ±0.5, ±1 and ±1.5
+on both axes. These points are disjoint from the calibration shots. A fixed
+controlled translation followed by the original saddle decoding leaves a
+differential vertical residual equal to actual shift minus predicted shift.
+The Gaussian height packet width is 0.5. The benchmark scores the mean
+Bell overlap of the decoded states, including all evaluation cases.
+
+## Results
+
+| Model | Calibration shots | Aligned | Off-model |
+|---|---:|---:|---:|
+| No calibration | 0 | 0.7640 | 0.6578 |
+| Saddle gain | 1 | 1.0000 | 0.6932 |
+| Conventional shared slope | 1 | 1.0000 | 0.6932 |
+| Conventional independent slopes, one axis | 1 | 0.8023 | 0.9823 |
+| Conventional independent slopes, both axes | 2 | 1.0000 | 1.0000 |
+
+The geometry supplies a one-parameter calibration rule. That saves one
+axis measurement relative to a two-parameter fit in the aligned synthetic
+channel. A conventional decoder with the same shared-slope assumption
+gives identical predictions for every displacement. The result therefore
+quantifies the value of a correct structural assumption. It establishes
+no unique calibration advantage for the saddle in this two-location model.
+The off-model control shows the cost of assuming the two slopes are equal.
+
+An empirical test would need an independently specified physical
+disturbance, noisy pilot readings, and a physical mapping from drift to
+differential height. A multi-location layout could test whether one
+surface predicts responses across placements with fewer calibration
+measurements than competing models given the same physical constraints.
