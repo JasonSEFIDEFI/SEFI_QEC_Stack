@@ -48,3 +48,21 @@ encoding and decoding in the stated register model. A SEFI-specific
 photonic mechanism still requires a demonstrable physical location/height
 mapping, a feasible coherent shear, and a noise model that includes
 location-dependent displacement and phase errors.
+
+## Location-dependent noise control
+
+Run:
+
+```sh
+python3 -m quantum.saddle_displacement --differential --bin-gap 1 --gaussian-gap 0.2
+```
+
+The differential translation shifts both locations by the common amount and
+adds an extra shift at logical location 1. After the same saddle decoder,
+the residual packets now differ by that extra shift. Tracing them out leaves
+the logical populations unchanged and multiplies the off-diagonal entries
+by their overlap. For seven discrete bins, any nonzero difference modulo
+seven gives orthogonal residuals and Bell fidelity 1/2. In the continuous
+Gaussian model, a gap of 0.2 and width 0.5 gives about 0.990099. Use
+`--sigma` to change the width. Bin counts and continuous packet coordinates
+use separate model units.

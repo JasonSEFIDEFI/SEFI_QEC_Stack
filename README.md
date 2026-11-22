@@ -1,70 +1,40 @@
-SEFI‑QEC Stack
-A modular quantum‑error‑correction engine built on geometric identity principles from the SEFI canon. The stack provides stabilizer acquisition, syndrome transport, multi‑decoder correction, Pauli‑frame routing, and warp‑residual geometric analysis in a clean, dependency‑free architecture. All directories include __init__.py to support package‑level imports and orchestrated pipeline execution.
+# SEFI QEC Stack
 
-Purpose
-The SEFI‑QEC Stack serves as the dedicated quantum‑error‑correction engine for SEFI and GWFM research. It is designed for real‑time decoding pipelines, low‑latency correction, deterministic transport, and geometric consistency across worldline‑based field models. The architecture demonstrates autonomous systems‑level development suitable for high‑level technical evaluation.
+Research software for geometric quantum recovery and classical SEFI identity
+transport. The quantum experiments run locally with Python 3.10 or newer and
+use only the standard library.
 
-Features
-Stabilizer parity evaluation
+## Run the quantum experiments
 
-Syndrome extraction and transport
+From the repository root:
 
-Majority‑vote and stabilizer‑energy decoders
+```sh
+python3 -m quantum.saddle_displacement
+python3 -m quantum.saddle_displacement --differential --bin-gap 1 --gaussian-gap 0.2
+python3 -m quantum.saddle_qec
+python3 -m unittest discover -s tests -p 'test_saddle*.py' -v
+```
 
-Pauli‑frame consistency and correction routing
+- [Saddle displacement](docs/saddle-displacement.md) encodes a logical qubit
+  across two saddle locations and coherently removes the surface height after
+  a common vertical displacement. The differential control imposes an extra
+  shift at one location and measures the loss of coherence.
+- [Saddle repetition code](docs/saddle-qec.md) implements exact three-qubit
+  bit-flip recovery with geometrically labelled syndrome sectors.
 
-Warp‑residual geometry analysis
+Run the full repository suite with `python3 -m pytest` in an environment
+with pytest installed.
 
-Unified stack.py orchestrator for full‑pipeline coordination
+## Classical identity pipeline
 
-Package‑ready directory structure using __init__.py in all modules
+`python3 stack.py` runs the corruption examples. The Python entry point is
+`stack.sefi_qec_pipeline(observables, channel_model)`. It encodes identity
+fields into a bitstring and scores field reconstruction. Its fidelity score
+describes classical fields. The quantum experiments above use density
+matrices and entangled-reference fidelity.
 
-Repository Structure
-Code
-qec_stack/
-│
-├── stack.py
-│
-├── stabilizers/
-│   ├── __init__.py
-│   ├── stabilizer_core.py
-│   └── parity_eval.py
-│
-├── syndromes/
-│   ├── __init__.py
-│   ├── extract.py
-│   └── transport.py
-│
-├── decoders/
-│   ├── __init__.py
-│   ├── majority_vote.py
-│   └── energy_min.py
-│
-├── pauli_frame/
-│   ├── __init__.py
-│   └── frame_router.py
-│
-└── warp_geometry/
-    ├── __init__.py
-    └── residual_analysis.py
-Usage
-Import the stack as a package:
+## Azure Quantum
 
-python
-from qec_stack import stack
-
-engine = stack.QECStack()
-engine.run()
-Call individual modules directly:
-
-python
-from qec_stack.stabilizers import parity_eval
-from qec_stack.decoders import majority_vote
-License
-MIT License.
-
-Azure Quantum
--------------
 Install the optional Azure integration with:
 
     pip install -e ".[azure]"
@@ -94,5 +64,6 @@ supports submission, status refresh, result retrieval, and cancellation:
 The Q# source files are under `quantum/qsharp/` and are included as package
 data for downstream QDK workflows.
 
-Status
-Active development as part of the SEFI and GWFM research platform.
+## License
+
+See [LICENSE.txt](LICENSE.txt).
