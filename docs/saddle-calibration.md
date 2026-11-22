@@ -92,3 +92,28 @@ channel. The matched conventional decoder tied, and both lost fidelity
 under the cross-coupled drift. The comparison measures how much an accurate
 prior can save on calibration. It leaves open whether the saddle predicts
 an independently specified physical disturbance with comparable accuracy.
+
+## Independent disturbance with noisy calibration
+
+Run `python3 -B -m quantum.saddle_noise_lab` to print a step-by-step
+correction trace and the calibration budget comparison. The simulator uses
+a synthetic periodic disturbance, cos(0.8x − 0.4y) + 0.6 sin(0.3x + y),
+with no saddle term. This is a numerical stress test of the prediction,
+with no asserted photonic correspondence.
+
+Both fits use the same calibration readings, with Gaussian readout noise
+of standard deviation 0.15 added to each simulated differential height
+reading. Each tested budget repeats the four axis shots, with 64 seeded
+calibration repeats. Evaluation uses the same 64 held-out cases as the
+transfer benchmark. Both decoders receive the true lateral shift as an ideal
+pilot reading. The actual differential vertical shift is withheld from the
+decoder and used to score it.
+
+For the traced example, both saddle heights change by +4, so the geometry
+predicts no differential correction. The disturbance actually separates
+the two height residuals by about 0.492, giving Bell fidelity about 0.943.
+Across all cases, no correction averages 0.9357. At 32 calibration shots,
+the saddle averages 0.9261 and the independent bilinear fit 0.9195.
+Neither reaches the fixed 0.95 target at any tested budget. The geometry
+makes the correction easy to trace and exposes why it misses this case.
+A usability advantage over another code would need its own comparison.

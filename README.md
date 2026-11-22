@@ -14,6 +14,7 @@ python3 -m quantum.saddle_displacement --differential --bin-gap 1 --gaussian-gap
 python3 -m quantum.saddle_qec
 python3 -m quantum.saddle_calibration
 python3 -m quantum.saddle_transfer
+python3 -m quantum.saddle_noise_lab
 python3 -m unittest discover -s tests -p 'test_saddle*.py' -v
 ```
 
