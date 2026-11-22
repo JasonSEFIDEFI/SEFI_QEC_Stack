@@ -3,15 +3,23 @@ name = "sefi-qec-stack"
 version = "0.1.0"
 description = "Quantum error correction engine aligned with SEFI geometric identity."
 authors = [{ name = "Jason Dutton", email = "SEFIDEFI@OUTLOOK.COM" }]
-license = "MIT"
+license = "LicenseRef-SEFI-QEC-Stack-Research"
+license-files = ["LICENSE.txt"]
 requires-python = ">=3.10"
 
 [project.optional-dependencies]
 azure = ["azure-quantum>=1.0"]
 
+[tool.setuptools]
+py-modules = ["stack"]
+include-package-data = false
+
+[tool.setuptools.packages.find]
+namespaces = false
+
 [tool.setuptools.package-data]
 quantum = ["qsharp/*.qs"]
 
 [build-system]
-requires = ["setuptools"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
