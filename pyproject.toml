@@ -19,6 +19,7 @@ namespaces = false
 
 [tool.setuptools.package-data]
 quantum = ["qsharp/*.qs"]
+photonic_workbench = ["static/*"]
 
 [build-system]
 requires = ["setuptools>=77"]

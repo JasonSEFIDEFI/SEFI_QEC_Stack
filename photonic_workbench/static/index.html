@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An interactive dual-rail simulator for SEFI saddle recovery.">
+<title>SEFI Photonics Workbench</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="mast"><div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i></span> SEFI <span class="brand-divider"></span> Photonics</div><span class="chip"><span></span> Local simulator</span></header>
+<main>
+<section class="intro">
+  <div><h1>Photonics workbench</h1><p>Follow a single-photon qubit through saddle encoding, optical noise, and coherent recovery.</p></div>
+  <button type="button" id="reset">Reset experiment</button>
+</section>
+<div class="workspace">
+<form id="controls" class="panel controls">
+  <h2>Optical setup</h2>
+  <label class="preset-label" for="preset">Noise scenario</label>
+  <select id="preset"><option value="ideal">Shared delay</option><option value="differential">Unequal delays</option><option value="phase">Phase drift</option><option value="loss">Rail loss</option><option value="mixed">Combined imperfections</option><option value="custom">Custom</option></select>
+  <div id="sliders"></div>
+</form>
+<div class="results">
+  <div class="metrics" aria-live="polite">
+    <article class="panel metric emphasis"><h2>Bell fidelity</h2><strong id="fidelity">—</strong><p>Includes photon loss</p></article>
+    <article class="panel metric"><h2>Photon survival</h2><strong id="survival">—</strong><p>Average across input rails</p></article>
+    <article class="panel metric"><h2>Fidelity on survival</h2><strong id="conditional">—</strong><p>Conditioned on one photon</p></article>
+  </div>
+  <section class="panel trace">
+    <div class="section-head"><div><h2>Pulse arrival</h2><p>Compare the two direct paths through the circuit.</p></div><label for="decoder">View setup <select id="decoder"><option value="saddle">Saddle recovery</option><option value="bypass">Saddle, inverse bypassed</option><option value="flat">Matched flat</option></select></label></div>
+    <div class="pulse-legend"><span><i></i> Rail 0 <b id="rail0">—</b></span><span><i></i> Rail 1 <b id="rail1">—</b></span></div>
+    <canvas id="pulses" role="img" aria-label="Normalized Gaussian arrival pulses for the two direct optical paths"></canvas>
+    <p class="chart-note" id="chart-note">Centers use mean delay. Pulse shapes show normalized intensity before timing jitter.</p>
+    <p id="status" class="status" role="status"></p>
+  </section>
+  <section class="panel comparison"><div class="section-head"><div><h2>Decoder comparison</h2><p>The same optical noise is applied to all three setups.</p></div></div>
+    <div class="table-scroll"><table><thead><tr><th scope="col">Setup</th><th scope="col">Bell fidelity</th><th scope="col">Arrival gap</th></tr></thead><tbody id="comparison"></tbody></table></div>
+  </section>
+  <details class="panel notes"><summary>What this experiment shows</summary><p>Complementary delay lines undo the rail-dependent saddle delays without reading the logical rail. A common shift moves both pulses together. Unequal shifts make their temporal modes distinguishable and reduce logical coherence. Phase error, optical loss, and rail mixing remain separate errors.</p><p>Matched flat encoding is the baseline for a recovery advantage. The bypass keeps the saddle encoder and removes its inverse. All results come from an idealized channel simulation.</p></details>
+</div>
+</div>
+</main>
+<footer><a href="https://github.com/JasonSEFIDEFI/SEFI_QEC_Stack/tree/research/photonic-workbench">SEFI QEC Stack</a><span>Single-photon dual-rail model</span></footer>
+</body>
+</html>

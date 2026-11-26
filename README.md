@@ -4,6 +4,13 @@ Research software for geometric quantum recovery and classical SEFI identity
 transport. The quantum experiments run locally with Python 3.10 or newer and
 use only the standard library.
 
+## Open the photonics workbench
+
+Run `python3 -B -m photonic_workbench` from the repository root and open
+http://127.0.0.1:8765/. Explore a single-photon dual-rail channel under
+timing, phase, loss and mixing errors. See the [optical model and launch
+instructions](docs/photonic-workbench.md).
+
 ## Run the quantum experiments
 
 From the repository root:
