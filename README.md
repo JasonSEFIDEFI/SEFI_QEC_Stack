@@ -4,6 +4,18 @@
 
 This repository contains Python software exploring identity-state encoding, rule-based correction, simulated channel disturbances, and proposed geometric diagnostics associated with SEFI/GWFM. The terminology is part of a research model, not proof of a new physical quantum-error-correction mechanism.
 
+## Featured photonics workbench
+
+[Browse the workbench source and launch instructions](https://github.com/JasonSEFIDEFI/SEFI_QEC_Stack/tree/research/photonic-workbench#open-the-photonics-workbench). Run it locally with Python 3.10 or newer:
+
+```sh
+git clone --branch research/photonic-workbench https://github.com/JasonSEFIDEFI/SEFI_QEC_Stack.git
+cd SEFI_QEC_Stack
+python3 -B -m photonic_workbench
+```
+
+Open `http://127.0.0.1:8765/`. The simulator includes optical loss in Bell fidelity and compares saddle, bypassed inverse, and flat setups. The default common-delay case gives unit fidelity for both matched encodings in the model. See the [latest manuscript](https://github.com/JasonSEFIDEFI/SEFI-Manuscripts/blob/cfb09bd14cdd97e31185a3328c46174ccb279b31/Conjugate_Phase_Geometry_AIP_Advances.pdf) for the separate oscillator realization and timing limits.
+
 ## What exists in this repository
 
 - [`stack.py`](stack.py) — `sefi_qec_pipeline(observables, channel_model)`, which orchestrates identity construction, propagation, encoding, a supplied channel, decoding, rule-based correction, and diagnostics.
