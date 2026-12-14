@@ -10,10 +10,9 @@ This repository contains distinct software tracks. The wider mathematical progra
 | --- | --- | --- |
 | Legacy identity-state pipeline | [main](https://github.com/JasonSEFIDEFI/SEFI_QEC_Stack/tree/main) | Rule-based software prototype; heuristic identity scores are not quantum fidelity |
 | Standard quantum benchmark | [feat/quantum-benchmark-v1](https://github.com/JasonSEFIDEFI/SEFI_QEC_Stack/tree/feat/quantum-benchmark-v1/benchmark_pipeline) | Physical reference channels and ideal repetition-code models; 37 recorded benchmark tests and successful CI |
-| Photonics workbench | [research/photonic-workbench](https://github.com/JasonSEFIDEFI/SEFI_QEC_Stack/tree/research/photonic-workbench) | Dual-rail encoding/recovery simulation, optical loss, timing, phase and mode-mixing controls |
 | Saddle recovery investigations | [research/saddle-qec](https://github.com/JasonSEFIDEFI/SEFI_QEC_Stack/tree/research/saddle-qec) | Research models with explicit channel assumptions and matched comparisons |
 
-The standard benchmark and photonics workbench remain on their named branches; a main-branch checkout does not include those additions. Use the instructions for the selected track.
+The standard benchmark remains on its named branch; follow the instructions for that track.
 
 ### Relation to current foundational mathematics
 
@@ -47,18 +46,6 @@ sefi-benchmark benchmark runs/phase3
 
 The output directory must be new. These are small-system numerical reference models with ideal one-round matched-Pauli repetition-code assumptions. They do not demonstrate fault tolerance, a SEFI advantage, or hardware execution.
 
-## Featured photonics workbench
-
-[Browse the workbench source and launch instructions](https://github.com/JasonSEFIDEFI/SEFI_QEC_Stack/tree/research/photonic-workbench#open-the-photonics-workbench). Run it locally with Python 3.10 or newer:
-
-```sh
-git clone --branch research/photonic-workbench https://github.com/JasonSEFIDEFI/SEFI_QEC_Stack.git
-cd SEFI_QEC_Stack
-python3 -B -m photonic_workbench
-```
-
-Open `http://127.0.0.1:8765/`. The simulator includes optical loss in Bell fidelity and compares saddle, bypassed inverse, and flat setups. The default common-delay case gives unit fidelity for both matched encodings in the model. See the [latest manuscript](https://github.com/JasonSEFIDEFI/SEFI-Manuscripts/blob/cfb09bd14cdd97e31185a3328c46174ccb279b31/Conjugate_Phase_Geometry_AIP_Advances.pdf) for the separate oscillator realization and timing limits.
-
 ## Legacy main-branch implementation
 
 - [`stack.py`](stack.py) — `sefi_qec_pipeline(observables, channel_model)`, which orchestrates identity construction, propagation, encoding, a supplied channel, decoding, rule-based correction, and diagnostics.
@@ -84,10 +71,7 @@ These commands concern the legacy main-branch pipeline. The benchmark CI results
 
 ## Research videos and interactive demonstration
 
-[![Photonics video abstract](https://raw.githubusercontent.com/JasonSEFIDEFI/SEFI-Manuscripts/main/media/video-abstracts/photonics_poster.png)](https://youtu.be/ICITJzIhq30)
 
-- [Photonics video abstract](https://youtu.be/ICITJzIhq30).
-- [Browser photonics workbench](https://sefi-photonics-workbench.jasondurandutton.chatgpt.site/).
 - [All graphical abstracts](https://github.com/JasonSEFIDEFI/SEFI-Manuscripts/tree/main/media/video-abstracts).
 - [Current profile and research navigation](https://github.com/JasonSEFIDEFI).
 
