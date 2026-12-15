@@ -1,3 +1,5 @@
+> **Start here — SEFI research programme:** [Purpose, research map, evidence and publication status](https://github.com/JasonSEFIDEFI/Research/blob/main/RESEARCH_PROGRAMME.md). This repository is one part of the wider independent programme; its specific claims and limitations are documented below.
+
 > **Current research — December 2026:** [Geometry-dependent quantum recovery: start here](https://github.com/JasonSEFIDEFI/Research/blob/main/QUANTUM-RECOVERY.md). Includes exact results, frozen computational evidence and Windows/Linux/macOS reproduction instructions. Working research, not peer-reviewed or institutionally endorsed.
 
 # SEFI QEC Stack — Research Software
