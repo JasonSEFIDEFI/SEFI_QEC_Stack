@@ -1,35 +1,24 @@
-> **Start here — SEFI research programme:** [Purpose, research map, evidence and publication status](https://github.com/JasonSEFIDEFI/Research/blob/main/RESEARCH_PROGRAMME.md). This repository is one part of the wider independent programme; its specific claims and limitations are documented below.
+# SEFI QEC Stack | Quantum information research software
 
-> **Current research — December 2026:** [Geometry-dependent quantum recovery: start here](https://github.com/JasonSEFIDEFI/Research/blob/main/QUANTUM-RECOVERY.md). Includes exact results, frozen computational evidence and Windows/Linux/macOS reproduction instructions. Working research, not peer-reviewed or institutionally endorsed.
+**Reference quantum channels, decoder benchmarks and exploratory recovery prototypes**
 
-# SEFI QEC Stack — Research Software
+How can we test a recovery method against a fair conventional baseline? This repository separates the standard quantum software from the original identity-state prototype and the more specialized photonic studies.
 
-## Research and software status — December 2, 2026
+<p align="center"><img src="https://raw.githubusercontent.com/JasonSEFIDEFI/SEFI-PY/f437656f92f06d8948e1241a0b41bb075361ceab/research/quantum_recovery/figures/manuscript/FIG01_geometric_architecture.png" alt="Conditional oscillator-mediated quantum recovery architecture" width="730"></p>
 
-This repository contains distinct software tracks. The wider mathematical program is summarized in [SEFI-PY](https://github.com/JasonSEFIDEFI/SEFI-PY) and the [Research portfolio](https://github.com/JasonSEFIDEFI/Research); it does not establish QEC performance.
+*Related mathematical investigation in SEFI-PY, not the Stack's legacy implementation or actual hardware.*
 
-| Track | Where to find it | Evidence and scope |
-| --- | --- | --- |
-| Legacy identity-state pipeline | [main](https://github.com/JasonSEFIDEFI/SEFI_QEC_Stack/tree/main) | Rule-based software prototype; heuristic identity scores are not quantum fidelity |
-| Standard quantum benchmark | [feat/quantum-benchmark-v1](https://github.com/JasonSEFIDEFI/SEFI_QEC_Stack/tree/feat/quantum-benchmark-v1/benchmark_pipeline) | Physical reference channels and ideal repetition-code models; 37 recorded benchmark tests and successful CI |
-| Saddle recovery investigations | [research/saddle-qec](https://github.com/JasonSEFIDEFI/SEFI_QEC_Stack/tree/research/saddle-qec) | Research models with explicit channel assumptions and matched comparisons |
+## Pick the correct track
 
-The standard benchmark remains on its named branch; follow the instructions for that track.
+| Track | Where to begin | What it establishes |
+|---|---|---|
+| Standard quantum reference benchmark | [Benchmark guide](https://github.com/JasonSEFIDEFI/SEFI_QEC_Stack/tree/feat/quantum-benchmark-v1/benchmark_pipeline) | Seeded channels and ideal repetition codes, documented tests and CI |
+| Saddle recovery models | [Saddle research guide](https://github.com/JasonSEFIDEFI/SEFI_QEC_Stack/blob/research/saddle-qec/docs/saddle-qec.md) | Explicit model assumptions and matched comparisons |
+| Photonic design workbench | [Workbench guide](https://github.com/JasonSEFIDEFI/SEFI_QEC_Stack/blob/research/photonic-workbench/docs/photonic-workbench.md) | Exploratory photonic models and reference comparisons |
+| Legacy identity pipeline | [main](https://github.com/JasonSEFIDEFI/SEFI_QEC_Stack/tree/main) | Rule-based software; identity match score is not quantum fidelity |
+| Current exact quantum recovery result | [Separate frozen SEFI-PY evidence](https://github.com/JasonSEFIDEFI/SEFI-PY/tree/f437656f92f06d8948e1241a0b41bb075361ceab/research/quantum_recovery) | A model-specific certificate; not an outcome of the legacy Stack |
 
-### Relation to current foundational mathematics
-
-The [December 1 public milestone](https://github.com/JasonSEFIDEFI/SEFI-PY/blob/0f573a96e0842ef78ec21064ded28ec2c9f3242f/research/foundational_audit/CP098/CHECKPOINT_R29FB_2026-12-01.md) records conditional canonical reconstruction and Lorentz covariance in a specified worldline model. [SEFI-PY's December 2 roadmap](https://github.com/JasonSEFIDEFI/SEFI-PY/pull/14) separately reports local compatibility and elimination work through R29FQ: 25 tested rational slices are excluded, 20 positive-N candidates require negative gamma, and the recovered gamma = −K branch is inadmissible for K > 0. Completeness and persistent existence remain open. The local development record awaits consolidated publication and isolated reproduction; boundary and exceptional-case work is reported in progress.
-
-These results concern mathematical compatibility, not a new quantum channel, error-correction advantage, or hardware demonstration.
-
-**SEFI Research — Scientific Engineering and Field Integration**
-
-Broad scientific and engineering research spanning computational physics, photonics, quantum information, scientific software, and applied engineering. The original Single Entity Field Interpretation is a specific research hypothesis within this broader program; its historical terminology and mathematical definitions are retained.
-
-
-**Status: experimental software prototype; not validated quantum error correction.**
-
-This repository contains Python software exploring identity-state encoding, rule-based correction, simulated channel disturbances, and proposed geometric diagnostics associated with SEFI/GWFM. The terminology is part of a research model, not proof of a new physical quantum-error-correction mechanism.
+The branches are separate. Start with the standard quantum benchmark if you are evaluating the software as a QEC researcher or developer.
 
 ## Standard quantum benchmark package
 
@@ -71,26 +60,17 @@ python stack.py
 
 These commands concern the legacy main-branch pipeline. The benchmark CI results above apply to the separately named benchmark implementation. Review the test results, environment, and dependencies before reporting success. The direct pipeline entry point is `sefi_qec_pipeline(observables, channel_model)`.
 
-## Research videos and interactive demonstration
-
-
-- [All graphical abstracts](https://github.com/JasonSEFIDEFI/SEFI-Manuscripts/tree/main/media/video-abstracts).
-- [Current profile and research navigation](https://github.com/JasonSEFIDEFI).
-
-The video and browser interface explain specified simulations and proposals. Matched controls support established subsystem protection and do not establish a curvature-dependent advantage.
 
 ## Optional Azure integration
 
 The repository contains [`quantum/azure_job.py`](quantum/azure_job.py) with an Azure Quantum submission wrapper and an optional `azure-quantum` dependency declared in [`pyproject.toml`](pyproject.toml). This is an integration path, **not evidence of a successful cloud job or a hardware QEC demonstration**. Actual target compatibility, credentials, backend execution, and results must be checked independently.
 
-## Scientific and engineering limits
 
-- The software's identity-field corrections are not equivalent to quantum stabilizer measurements or fault-tolerant logical correction.
-- The historical fidelity function returns a rule-based score, not a physical overlap or measured logical fidelity.
-- A 20-bit register representation is not, by itself, a quantum error-correcting code.
-- No logical-error-rate advantage, threshold, latency guarantee, or experimental SEFI mechanism is established here.
-- Before making performance claims, specify a physical noise model, reference code and decoder, matched baselines, reproducible seeds, uncertainty, and test hardware.
+## Photonics: what comes next
 
-The SEFI/GWFM/DEFI interpretations remain hypotheses unless independently derived and tested. Preserve mathematical definitions, simulation outputs, and physical evidence as separate categories.
+The next research question is whether a candidate recovery strategy remains useful when photon loss, imperfect measurements, hardware constraints, and resource accounting are specified. Matched controls have not established a curvature-dependent advantage; no fault-tolerant threshold or hardware performance is claimed.
 
-**Author:** Jason Duran Dutton. Research and software development in progress.
+[Current quantum recovery research](https://github.com/JasonSEFIDEFI/Research/blob/main/QUANTUM-RECOVERY.md) · [QEC design perspective](https://github.com/JasonSEFIDEFI/Research/blob/main/Geometric-QEC/README.md) · [Graphical abstracts](https://github.com/JasonSEFIDEFI/SEFI-Manuscripts/tree/main/media/video-abstracts)
+
+---
+[Previous README (Git history)](https://github.com/JasonSEFIDEFI/SEFI_QEC_Stack/blob/b41fd74bb0c54c2c280223cbbe48b4ff6e22e320/README.md) · [Research programme](https://github.com/JasonSEFIDEFI/Research)
