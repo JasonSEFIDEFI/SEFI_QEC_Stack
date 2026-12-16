@@ -4,9 +4,9 @@
 
 How can we test a recovery method against a fair conventional baseline? This repository separates the standard quantum software from the original identity-state prototype and the more specialized photonic studies.
 
-<p align="center"><img src="https://raw.githubusercontent.com/JasonSEFIDEFI/SEFI-PY/f437656f92f06d8948e1241a0b41bb075361ceab/research/quantum_recovery/figures/manuscript/FIG01_geometric_architecture.png" alt="Conditional oscillator-mediated quantum recovery architecture" width="730"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/JasonSEFIDEFI/Research/54994877645af3b1de3e001b54b78e431ac64ea3/assets/geometry-aware-qec/qec-geometry.webp" alt="Three geometries in quantum error correction" width="820"></p>
 
-*Related mathematical investigation in SEFI-PY, not the Stack's legacy implementation or actual hardware.*
+*Conceptual artwork from the December 2026 perspective, not a new hardware code. [Research perspective](https://github.com/JasonSEFIDEFI/Research/blob/main/Geometric-QEC/README.md).*
 
 ## Pick the correct track
 
@@ -74,3 +74,7 @@ The next research question is whether a candidate recovery strategy remains usef
 
 ---
 [Previous README (Git history)](https://github.com/JasonSEFIDEFI/SEFI_QEC_Stack/blob/b41fd74bb0c54c2c280223cbbe48b4ff6e22e320/README.md) · [Research programme](https://github.com/JasonSEFIDEFI/Research)
+
+## Rights and attribution
+
+See [research license](LICENSE.txt); commercial use requires prior written permission. Dependency-specific terms apply separately. [Rights, image credits and licensing](https://github.com/JasonSEFIDEFI/Research/blob/main/RIGHTS_AND_LICENSING.md).
